@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>😁雷的計算機😁</title>
+  <style>
+    /* 主題變數定義 */
+    :root {
+      --bg-color: #f0f2f5;
+      --card-bg: #ffffff;
+      --primary: #4a90e2;
+      --primary-hover: #357abd;
+      --text-main: #333333;
+      --text-muted: #888888;
+      --btn-bg: #f8f9fa;
+      --btn-hover: #e9ecef;
+      --btn-op-bg: #e8f0fe;
+      --btn-op-color: #1a73e8;
+      --btn-danger: #fee2e2;
+      --btn-danger-color: #dc2626;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --display-bg: #22252d;
+      --display-text: #ffffff;
+    }
+
+    /* 12 種佈景主題配置 */
+    [data-theme="dark"] {
+      --bg-color: #121212; --card-bg: #1e1e1e; --primary: #bb86fc; --primary-hover: #9965f4;
+      --text-main: #e0e0e0; --text-muted: #a0a0a0; --btn-bg: #2d2d2d; --btn-hover: #3d3d3d;
+      --btn-op-bg: #332940; --btn-op-color: #d7b7ff; --btn-danger: #4a1d1d; --btn-danger-color: #ff8a8a;
+      --display-bg: #000000; --display-text: #00ffcc;
+    }
+    [data-theme="sakura"] {
+      --bg-color: #fff0f3; --card-bg: #ffffff; --primary: #ff85a2; --primary-hover: #ff6b8b;
+      --text-main: #4a3e3d; --text-muted: #a58e8c; --btn-bg: #fff5f7; --btn-hover: #ffe3e8;
+      --btn-op-bg: #ffe0e6; --btn-op-color: #d81b60; --btn-danger: #ffd1d1; --btn-danger-color: #c62828;
+      --display-bg: #4a3036; --display-text: #ffb7c5;
+    }
+    [data-theme="nordic"] {
+      --bg-color: #eceff4; --card-bg: #e5e9f0; --primary: #88c0d0; --primary-hover: #81a1c1;
+      --text-main: #2e3440; --text-muted: #4c566a; --btn-bg: #d8dee9; --btn-hover: #c8d0e0;
+      --btn-op-bg: #e5e9f0; --btn-op-color: #5e81ac; --btn-danger: #bf616a; --btn-danger-color: #ffffff;
+      --display-bg: #2e3440; --display-text: #eceff4;
+    }
+    [data-theme="retro"] {
+      --bg-color: #f4ebd9; --card-bg: #efe2cb; --primary: #c2592d; --primary-hover: #a34822;
+      --text-main: #3d312a; --text-muted: #8c786a; --btn-bg: #e3d3b7; --btn-hover: #d8c3a3;
+      --btn-op-bg: #dfc8a7; --btn-op-color: #8c4320; --btn-danger: #b0413e; --btn-danger-color: #ffffff;
+      --display-bg: #2b2623; --display-text: #e6c594;
+    }
+    [data-theme="cyberpunk"] {
+      --bg-color: #0b0c10; --card-bg: #1f2833; --primary: #f70676; --primary-hover: #d00361;
+      --text-main: #66fcf1; --text-muted: #45a29e; --btn-bg: #0b0c10; --btn-hover: #1f2833;
+      --btn-op-bg: #1f2833; --btn-op-color: #f70676; --btn-danger: #ff0055; --btn-danger-color: #ffffff;
+      --display-bg: #000000; --display-text: #f7f566;
+    }
+    [data-theme="forest"] {
+      --bg-color: #e8f5e9; --card-bg: #ffffff; --primary: #2e7d32; --primary-hover: #1b5e20;
+      --text-main: #1b4332; --text-muted: #52b788; --btn-bg: #f1f8e9; --btn-hover: #dededd;
+      --btn-op-bg: #c8e6c9; --btn-op-color: #1b5e20; --btn-danger: #ffcdd2; --btn-danger-color: #b71c1c;
+      --display-bg: #1b4332; --display-text: #b7e4c7;
+    }
+    [data-theme="warm"] {
+      --bg-color: #fdf6ec; --card-bg: #ffffff; --primary: #e6a23c; --primary-hover: #cf8e2e;
+      --text-main: #5a4b41; --text-muted: #9f8d81; --btn-bg: #fdf0df; --btn-hover: #fbe3c5;
+      --btn-op-bg: #faecd8; --btn-op-color: #d97706; --btn-danger: #fef0f0; --btn-danger-color: #f56c6c;
+      --display-bg: #3c322c; --display-text: #fde68a;
+    }
+    [data-theme="ocean"] {
+      --bg-color: #e0f2fe; --card-bg: #ffffff; --primary: #0284c7; --primary-hover: #0369a1;
+      --text-main: #0c4a6e; --text-muted: #38bdf8; --btn-bg: #f0f9ff; --btn-hover: #e0f2fe;
+      --btn-op-bg: #bae6fd; --btn-op-color: #0369a1; --btn-danger: #ffe4e6; --btn-danger-color: #e11d48;
+      --display-bg: #0f172a; --display-text: #38bdf8;
+    }
+    [data-theme="purple"] {
+      --bg-color: #f3e8ff; --card-bg: #ffffff; --primary: #9333ea; --primary-hover: #7e22ce;
+      --text-main: #3b0764; --text-muted: #c084fc; --btn-bg: #faf5ff; --btn-hover: #f3e8ff;
+      --btn-op-bg: #e9d5ff; --btn-op-color: #6b21a8; --btn-danger: #ffe4e6; --btn-danger-color: #e11d48;
+      --display-bg: #2e1065; --display-text: #f0abfc;
+    }
+    [data-theme="neon"] {
+      --bg-color: #030712; --card-bg: #111827; --primary: #10b981; --primary-hover: #059669;
+      --text-main: #f3f4f6; --text-muted: #9ca3af; --btn-bg: #1f2937; --btn-hover: #374151;
+      --btn-op-bg: #064e3b; --btn-op-color: #34d399; --btn-danger: #881337; --btn-danger-color: #fda4af;
+      --display-bg: #000000; --display-text: #10b981;
+    }
+    [data-theme="milk-tea"] {
+      --bg-color: #f5efe6; --card-bg: #ffffff; --primary: #ae8c7e; --primary-hover: #8d6e63;
+      --text-main: #4a3b32; --text-muted: #a1887f; --btn-bg: #f7f3ed; --btn-hover: #ebdcd0;
+      --btn-op-bg: #e8d8ce; --btn-op-color: #6d4c41; --btn-danger: #fbe9e7; --btn-danger-color: #d84315;
+      --display-bg: #3e2723; --display-text: #d7ccc8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    /* 主卡片容器 */
+    .calculator-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 400px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background 0.3s ease;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title {
+      color: var(--text-main);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .theme-btn {
+      background: var(--btn-op-bg);
+      color: var(--btn-op-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* 記憶體狀態列（上排：讀取） */
+    .memory-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.04);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+    }
+
+    .mem-item {
+      text-align: center;
+      background: var(--card-bg);
+      padding: 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      transition: all 0.2s;
+    }
+
+    .mem-item:hover {
+      border-color: var(--primary);
+    }
+
+    .mem-item .label {
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      display: block;
+    }
+
+    .mem-item .val {
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 螢幕區 */
+    .display-container {
+      background: var(--display-bg);
+      color: var(--display-text);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 90px;
+      word-break: break-all;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .history-display {
+      opacity: 0.7;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+    }
+
+    .main-display {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* 按鈕網格 */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      background: var(--btn-bg);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 14px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s, color 0.15s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn-op {
+      background: var(--btn-op-bg);
+      color: var(--btn-op-color);
+    }
+
+    .btn-clear {
+      background: var(--btn-danger);
+      color: var(--btn-danger-color);
+      font-weight: 600;
+    }
+
+    .btn-equals {
+      grid-column: span 4;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .btn-equals:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Modal 彈出視窗樣式 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      color: var(--text-main);
+      width: 90%;
+      max-width: 380px;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      padding-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: transparent;
+      font-size: 1.2rem;
+      padding: 0 8px;
+      color: var(--text-muted);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      padding: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      background: var(--btn-bg);
+      color: var(--text-main);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* 金額輸入框與即時結果排列樣式 */
+    .input-with-result {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-with-result .form-control {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inline-curr-result {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      background: var(--btn-op-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+      font-family: inherit;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--btn-bg);
+      color: var(--text-main);
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary-action {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .result-box {
+      background: var(--btn-bg);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-opt-btn {
+      padding: 10px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      background: var(--btn-bg);
+      color: var(--text-main);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      justify-content: flex-start;
+      gap: 8px;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .bmi-header-info {
+      font-size: 0.75rem;
+      font-weight: normal;
+      color: var(--primary);
+      margin-left: 6px;
+    }
+
+    .btn-sync {
+      background: var(--btn-op-bg);
+      color: var(--btn-op-color);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .sync-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-card">
+    <div class="header-bar">
+      <div class="title">😁雷的計算機😁</div>
+      <button class="theme-btn" onclick="openModal('theme-modal')">🎨 主題</button>
+    </div>
+
+    <!-- 記憶體狀態列（上排：讀取） -->
+    <div class="memory-bar">
+      <div class="mem-item" id="mem-card-0" onclick="readMemory(0)" title="點擊讀取記憶數值">
+        <span class="label">讀 1</span>
+        <span class="val" id="mem-val-0">--</span>
+      </div>
+      <div class="mem-item" id="mem-card-1" onclick="readMemory(1)" title="點擊讀取記憶數值">
+        <span class="label">讀 2</span>
+        <span class="val" id="mem-val-1">--</span>
+      </div>
+      <div class="mem-item" id="mem-card-2" onclick="readMemory(2)" title="點擊讀取記憶數值">
+        <span class="label">讀 3</span>
+        <span class="val" id="mem-val-2">--</span>
+      </div>
+      <div class="mem-item" id="mem-card-3" onclick="readMemory(3)" title="點擊讀取記憶數值">
+        <span class="label">讀 4</span>
+        <span class="val" id="mem-val-3">--</span>
+      </div>
+    </div>
+
+    <!-- 螢幕區 -->
+    <div class="display-container">
+      <div class="history-display" id="history-display"></div>
+      <div class="main-display" id="main-display">0</div>
+    </div>
+
+    <!-- 按鈕網格 -->
+    <div class="btn-grid">
+      <!-- 第一列：寫入按鈕（記1 ~ 記3）+ C -->
+      <button class="btn-op" onclick="saveMemory(0)">記1</button>
+      <button class="btn-op" onclick="saveMemory(1)">記2</button>
+      <button class="btn-op" onclick="saveMemory(2)">記3</button>
+      <button class="btn-clear" onclick="clearAll()">C</button>
+
+      <!-- 第二列：寫入按鈕（記4）+ 功能鍵 -->
+      <button class="btn-op" onclick="saveMemory(3)">記4</button>
+      <button class="btn-op" onclick="openModal('note-modal')">記事</button>
+      <button class="btn-op" onclick="openModal('bmi-modal')">BMI</button>
+      <button class="btn-op" onclick="openModal('currency-modal')">匯率</button>
+
+      <!-- 第三列 -->
+      <button class="btn-op" onclick="calculateSquareRoot()">√</button>
+      <button class="btn-op" onclick="calculateSquare()">x²</button>
+      <button class="btn-op" onclick="calculatePercentage()">%</button>
+      <button class="btn-op" onclick="backspace()">⌫</button>
+
+      <!-- 四則運算與數字 -->
+      <button class="btn-op" onclick="setOperator('÷')">÷</button>
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+
+      <button class="btn-op" onclick="setOperator('×')">×</button>
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+
+      <button class="btn-op" onclick="setOperator('-')">-</button>
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+
+      <button class="btn-op" onclick="setOperator('+')">+</button>
+      <button onclick="toggleSign()">±</button>
+      <button onclick="appendNumber('0')">0</button>
+      <button onclick="appendDot()">.</button>
+
+      <!-- 底部全寬等號 -->
+      <button class="btn-equals" onclick="calculateResult()">=</button>
+    </div>
+  </div>
+
+  <!-- 主題選擇 Modal -->
+  <div class="modal-overlay" id="theme-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">選擇佈景主題 (12種)</span>
+        <button class="close-btn" onclick="closeModal('theme-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-grid">
+          <button class="theme-opt-btn" onclick="setTheme('')"><span class="theme-dot" style="background:#4a90e2"></span>預設藍白</button>
+          <button class="theme-opt-btn" onclick="setTheme('dark')"><span class="theme-dot" style="background:#bb86fc"></span>極致深色</button>
+          <button class="theme-opt-btn" onclick="setTheme('sakura')"><span class="theme-dot" style="background:#ff85a2"></span>櫻花粉柔</button>
+          <button class="theme-opt-btn" onclick="setTheme('nordic')"><span class="theme-dot" style="background:#88c0d0"></span>北歐極簡</button>
+          <button class="theme-opt-btn" onclick="setTheme('retro')"><span class="theme-dot" style="background:#c2592d"></span>復古經典</button>
+          <button class="theme-opt-btn" onclick="setTheme('cyberpunk')"><span class="theme-dot" style="background:#f70676"></span>賽博朋克</button>
+          <button class="theme-opt-btn" onclick="setTheme('forest')"><span class="theme-dot" style="background:#2e7d32"></span>竹林深綠</button>
+          <button class="theme-opt-btn" onclick="setTheme('warm')"><span class="theme-dot" style="background:#e6a23c"></span>暖陽日系</button>
+          <button class="theme-opt-btn" onclick="setTheme('ocean')"><span class="theme-dot" style="background:#0284c7"></span>海洋湛藍</button>
+          <button class="theme-opt-btn" onclick="setTheme('purple')"><span class="theme-dot" style="background:#9333ea"></span>紫羅蘭夢幻</button>
+          <button class="theme-opt-btn" onclick="setTheme('neon')"><span class="theme-dot" style="background:#10b981"></span>霓虹夜色</button>
+          <button class="theme-opt-btn" onclick="setTheme('milk-tea')"><span class="theme-dot" style="background:#ae8c7e"></span>奶茶莫蘭迪</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary-action" onclick="closeModal('theme-modal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 計算記事本 Modal -->
+  <div class="modal-overlay" id="note-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">計算記事本</span>
+        <button class="close-btn" onclick="closeModal('note-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea class="form-control" id="note-textarea" placeholder="在此輸入備忘筆記..." oninput="saveNote()"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="appendCurrentValToNote()">+ 貼上目前數值</button>
+        <button class="btn-secondary" onclick="clearNote()">清空</button>
+        <button class="btn-primary-action" onclick="closeModal('note-modal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BMI 計算器 Modal -->
+  <div class="modal-overlay" id="bmi-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">BMI 計算器<span id="bmi-title-info" class="bmi-header-info"></span></span>
+        <button class="close-btn" onclick="closeModal('bmi-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>身高 (cm)</label>
+          <input type="number" class="form-control" id="bmi-height" placeholder="例如：170" oninput="calculateBMI()">
+        </div>
+        <div class="form-group">
+          <label>體重 (kg)</label>
+          <input type="number" class="form-control" id="bmi-weight" placeholder="例如：65" oninput="calculateBMI()">
+        </div>
+        <div class="result-box" id="bmi-result">
+          請輸入身高與體重計算結果。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary-action" onclick="closeModal('bmi-modal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 匯率換算器 Modal -->
+  <div class="modal-overlay" id="currency-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">匯率換算器</span>
+        <button class="close-btn" onclick="closeModal('currency-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn-sync" id="sync-rate-btn" onclick="fetchLiveRates()">🔄 同步最新匯率</button>
+          <span class="sync-status" id="sync-status-text">未進行同步 (預設匯率)</span>
+        </div>
+        <div class="form-group">
+          <label>金額</label>
+          <div class="input-with-result">
+            <input type="number" class="form-control" id="curr-amount" oninput="calculateCurrency()">
+            <span class="inline-curr-result" id="inline-curr-result">-- JPY</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>來源貨幣</label>
+          <select class="form-control" id="curr-from" onchange="calculateCurrency()">
+            <option value="TWD" selected>台幣 TWD</option>
+            <option value="USD">美元 USD</option>
+            <option value="JPY">日圓 JPY</option>
+            <option value="KRW">韓元 KRW</option>
+            <option value="EUR">歐元 EUR</option>
+            <option value="CNY">人民幣 CNY</option>
+            <option value="GBP">英鎊 GBP</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>目標貨幣</label>
+          <select class="form-control" id="curr-to" onchange="calculateCurrency()">
+            <option value="TWD">台幣 TWD</option>
+            <option value="USD">美元 USD</option>
+            <option value="JPY" selected>日圓 JPY</option>
+            <option value="KRW">韓元 KRW</option>
+            <option value="EUR">歐元 EUR</option>
+            <option value="CNY">人民幣 CNY</option>
+            <option value="GBP">英鎊 GBP</option>
+          </select>
+        </div>
+        <div class="result-box" id="curr-result">
+          --
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="applyCurrencyToCalc()">帶入計算機</button>
+        <button class="btn-primary-action" onclick="closeModal('currency-modal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================
+       1. 佈景主題 切換邏輯
+       ========================================== */
+    function setTheme(themeName) {
+      if (themeName) {
+        document.documentElement.setAttribute('data-theme', themeName);
+        localStorage.setItem('calc_theme', themeName);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.removeItem('calc_theme');
+      }
+      closeModal('theme-modal');
+    }
+
+    function loadSavedTheme() {
+      const savedTheme = localStorage.getItem('calc_theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    }
+
+
+    /* ==========================================
+   2. 基礎計算機 核心邏輯 (支援先乘除後加減 & 修正運算)
+   ========================================== */
+let expression = []; // 儲存運算序列，例如 ["10", "+", "5", "×", "2"]
+let currentInput = "0";
+let isEvaluated = false; // 標示是否剛完成算式結算
+
+const mainDisplay = document.getElementById("main-display");
+const historyDisplay = document.getElementById("history-display");
+
+function updateDisplay() {
+  mainDisplay.innerText = currentInput;
+  historyDisplay.innerText = expression.join(" ");
+}
+
+function appendNumber(number) {
+  if (currentInput === "0" || isEvaluated) {
+    currentInput = number;
+    isEvaluated = false;
+  } else {
+    currentInput += number;
+  }
+  updateDisplay();
+}
+
+function appendDot() {
+  if (isEvaluated) {
+    currentInput = "0.";
+    isEvaluated = false;
+    updateDisplay();
+    return;
+  }
+  if (!currentInput.includes(".")) {
+    currentInput += ".";
+    updateDisplay();
+  }
+}
+
+function toggleSign() {
+  if (currentInput === "0") return;
+  if (currentInput.startsWith("-")) {
+    currentInput = currentInput.slice(1);
+  } else {
+    currentInput = "-" + currentInput;
+  }
+  updateDisplay();
+}
+
+function backspace() {
+  if (isEvaluated) return;
+  if (currentInput.length === 1 || (currentInput.length === 2 && currentInput.startsWith("-"))) {
+    currentInput = "0";
+  } else {
+    currentInput = currentInput.slice(0, -1);
+  }
+  updateDisplay();
+}
+
+function clearAll() {
+  currentInput = "0";
+  expression = [];
+  isEvaluated = false;
+  updateDisplay();
+}
+
+// 壓入四則運算符號 (+, -, ×, ÷)
+function setOperator(op) {
+  if (isEvaluated) {
+    // 若剛按過等號，以當前結果繼續運算
+    expression = [currentInput, op];
+    isEvaluated = false;
+  } else {
+    expression.push(currentInput);
+    expression.push(op);
+  }
+  currentInput = "0";
+  updateDisplay();
+}
+
+/* 核心：先乘除後加減 算式解析器 */
+function evaluateExpression(tokens) {
+  if (tokens.length === 0) return "0";
+
+  // 第一階段：先處理乘法 (×) 與除法 (÷)
+  let pass1 = [];
+  let i = 0;
+  while (i < tokens.length) {
+    let token = tokens[i];
+    if (token === "×" || token === "÷") {
+      let prevNum = parseFloat(pass1.pop());
+      let nextNum = parseFloat(tokens[i + 1]);
+      if (isNaN(nextNum)) nextNum = prevNum; // 防呆
+
+      if (token === "÷" && nextNum === 0) {
+        alert("錯誤：不能除以 0！");
+        return null;
+      }
+
+      let res = token === "×" ? prevNum * nextNum : prevNum / nextNum;
+      pass1.push(res.toString());
+      i += 2; // 跳過下一個數字
+    } else {
+      pass1.push(token);
+      i++;
+    }
+  }
+
+  // 第二階段：再處理加法 (+) 與減法 (-)
+  let total = parseFloat(pass1[0]);
+  for (let j = 1; j < pass1.length; j += 2) {
+    let op = pass1[j];
+    let nextVal = parseFloat(pass1[j + 1]);
+    if (isNaN(nextVal)) continue;
+
+    if (op === "+") total += nextVal;
+    if (op === "-") total -= nextVal;
+  }
+
+  return parseFloat(total.toFixed(10)).toString();
+}
+
+function calculateResult() {
+  if (expression.length === 0) return;
+
+  // 將當前輸入的數字併入算式末端
+  expression.push(currentInput);
+
+  const finalResult = evaluateExpression(expression);
+  if (finalResult === null) {
+    clearAll();
+    return;
+  }
+
+  historyDisplay.innerText = expression.join(" ") + " =";
+  currentInput = finalResult;
+  expression = [];
+  isEvaluated = true;
+  mainDisplay.innerText = currentInput;
+}
+
+/* 修正：單項特殊運算 (√, x², %) */
+function calculateSquareRoot() {
+  const val = parseFloat(currentInput);
+  if (val < 0) {
+    alert("錯誤：負數無法開根號！");
+    return;
+  }
+  currentInput = parseFloat(Math.sqrt(val).toFixed(10)).toString();
+  isEvaluated = false;
+  updateDisplay();
+}
+
+function calculateSquare() {
+  const val = parseFloat(currentInput);
+  currentInput = parseFloat(Math.pow(val, 2).toFixed(10)).toString();
+  isEvaluated = false;
+  updateDisplay();
+}
+
+function calculatePercentage() {
+  const val = parseFloat(currentInput);
+  currentInput = parseFloat((val / 100).toFixed(10)).toString();
+  isEvaluated = false;
+  updateDisplay();
+}
+
+
+/* ==========================================
+   3. 記憶體功能 (下排寫入、上排讀取)
+   ========================================== */
+const memories = [null, null, null, null];
+
+function updateMemoryBarUI() {
+  memories.forEach((val, idx) => {
+    const el = document.getElementById(`mem-val-${idx}`);
+    el.innerText = val !== null ? val : "--";
+  });
+}
+
+// 下排寫入鍵：儲存後自動重置數值為 0
+function saveMemory(idx) {
+  memories[idx] = currentInput;
+  updateMemoryBarUI();
+  currentInput = "0";
+  isEvaluated = false;
+  updateDisplay();
+}
+
+// 上排讀取鍵：讀取對應記憶數值，等同手動輸入該數值
+function readMemory(idx) {
+  if (memories[idx] !== null) {
+    currentInput = memories[idx];
+    isEvaluated = false;
+    updateDisplay();
+  }
+}
+
+
+    /* ==========================================
+       4. Modal 彈出視窗控制
+       ========================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add("active");
+      
+      if (id === 'note-modal') {
+        loadNote();
+      } else if (id === 'currency-modal') {
+        document.getElementById('curr-amount').value = currentInput;
+        calculateCurrency();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+
+    /* ==========================================
+       5. 計算記事本 功能
+       ========================================== */
+    const noteTextarea = document.getElementById("note-textarea");
+
+    function saveNote() {
+      localStorage.setItem("calc_notepad", noteTextarea.value);
+    }
+
+    function loadNote() {
+      const saved = localStorage.getItem("calc_notepad");
+      if (saved !== null) {
+        noteTextarea.value = saved;
+      }
+    }
+
+    function clearNote() {
+      noteTextarea.value = "";
+      saveNote();
+    }
+
+    function appendCurrentValToNote() {
+      const prefix = noteTextarea.value && !noteTextarea.value.endsWith("\n") ? "\n" : "";
+      noteTextarea.value += prefix + currentInput;
+      saveNote();
+    }
+
+
+    /* ==========================================
+       6. BMI 計算器 功能
+       ========================================== */
+    function calculateBMI() {
+      const h = parseFloat(document.getElementById("bmi-height").value);
+      const w = parseFloat(document.getElementById("bmi-weight").value);
+      const resBox = document.getElementById("bmi-result");
+      const titleInfo = document.getElementById("bmi-title-info");
+
+      if (h && h > 100) {
+        const hM = h / 100;
+        const targetLight = parseFloat((18.5 * hM * hM).toFixed(1));
+        const targetNormal = parseFloat((23.0 * hM * hM).toFixed(1));
+        titleInfo.innerText = ` (${targetLight}kg / ${targetNormal}kg)`;
+      } else {
+        titleInfo.innerText = "";
+      }
+
+      if (!h || !w || h <= 0 || w <= 0) {
+        resBox.innerHTML = "請輸入身高與體重計算結果。";
+        return;
+      }
+
+      const hM = h / 100;
+      const bmi = parseFloat((w / (hM * hM)).toFixed(1));
+      
+      const targetLight = parseFloat((18.5 * hM * hM).toFixed(1));
+      const targetNormal = parseFloat((23.0 * hM * hM).toFixed(1));
+
+      resBox.innerHTML = `
+        <div><strong>BMI 數值：</strong> ${bmi}</div>
+        <div style="font-size: 0.85rem; opacity: 0.8; margin-top: 4px;">
+          • BMI 18.5 (過輕門檻體重)：${targetLight} kg<br>
+          • BMI 23.0 (正常上限體重)：${targetNormal} kg
+        </div>
+      `;
+    }
+
+
+    /* ==========================================
+       7. 匯率換算器 功能
+       ========================================== */
+    let exchangeRates = {
+      TWD: 1,
+      USD: 0.031,
+      JPY: 4.65,
+      KRW: 42.5,
+      EUR: 0.028,
+      CNY: 0.22,
+      GBP: 0.024
+    };
+
+    let calculatedConvertedValue = "0";
+
+    async function fetchLiveRates() {
+      const btn = document.getElementById("sync-rate-btn");
+      const statusText = document.getElementById("sync-status-text");
+      
+      btn.innerText = "⏳ 同步中...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/TWD");
+        if (!res.ok) throw new Error("網絡回應錯誤");
+        
+        const data = await res.json();
+        if (data && data.rates) {
+          exchangeRates = {
+            TWD: 1,
+            USD: data.rates.USD || exchangeRates.USD,
+            JPY: data.rates.JPY || exchangeRates.JPY,
+            KRW: data.rates.KRW || exchangeRates.KRW,
+            EUR: data.rates.EUR || exchangeRates.EUR,
+            CNY: data.rates.CNY || exchangeRates.CNY,
+            GBP: data.rates.GBP || exchangeRates.GBP
+          };
+          
+          const timeStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+          statusText.innerText = `已於 ${timeStr} 更新`;
+          statusText.style.color = "var(--primary)";
+          calculateCurrency();
+        }
+      } catch (err) {
+        statusText.innerText = "同步失敗，使用預設值";
+        statusText.style.color = "var(--btn-danger-color)";
+      } finally {
+        btn.innerText = "🔄 同步最新匯率";
+        btn.disabled = false;
+      }
+    }
+
+    function calculateCurrency() {
+      const amount = parseFloat(document.getElementById("curr-amount").value);
+      const from = document.getElementById("curr-from").value;
+      const to = document.getElementById("curr-to").value;
+      const resBox = document.getElementById("curr-result");
+      const inlineResBox = document.getElementById("inline-curr-result");
+
+      if (isNaN(amount)) {
+        resBox.innerText = "--";
+        inlineResBox.innerText = `-- ${to}`;
+        return;
+      }
+
+      const amountInTWD = amount / exchangeRates[from];
+      const targetVal = amountInTWD * exchangeRates[to];
+      
+      const rateStr = (exchangeRates[to] / exchangeRates[from]).toFixed(4);
+      calculatedConvertedValue = parseFloat(targetVal.toFixed(2)).toString();
+
+      // 即時寫入金額輸入框旁邊
+      inlineResBox.innerText = `${calculatedConvertedValue} ${to}`;
+
+      resBox.innerHTML = `
+        <div><strong>換算結果：</strong> ${calculatedConvertedValue} ${to}</div>
+        <div style="font-size: 0.8rem; opacity: 0.8;">參考匯率：1 ${from} ≈ ${rateStr} ${to}</div>
+      `;
+    }
+
+    function applyCurrencyToCalc() {
+      currentInput = calculatedConvertedValue;
+      isEvaluated = true;
+      updateDisplay();
+      closeModal('currency-modal');
+    }
+
+    // 頁面初始化
+    loadSavedTheme();
+    updateDisplay();
+    updateMemoryBarUI();
+  </script>
+</body>
+</html>
