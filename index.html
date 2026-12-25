@@ -469,6 +469,20 @@
       color: var(--text-muted);
       margin-top: 2px;
     }
+  
+    /* 手機滿版放大 */
+    @media (max-width: 600px) {
+      body { padding: 0; align-items: stretch; }
+      .calculator-card { max-width: none; width: 100%; min-height: 100dvh; border-radius: 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+      .btn-grid { flex: 1; gap: 12px; }
+      button { font-size: 1.5rem; padding: 0; min-height: 64px; border-radius: 14px; }
+      .btn-equals { font-size: 1.8rem; }
+      .main-display { font-size: 2.8rem; }
+      .history-display { font-size: 1.1rem; }
+      .display-container { min-height: 120px; padding: 20px; }
+      .title { font-size: 1.5rem; }
+      .memory-bar { font-size: 0.9rem; }
+    }
   </style>
 </head>
 <body>

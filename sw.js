@@ -1,4 +1,4 @@
-const CACHE = 'lei-calculator-v3';
+const CACHE = 'lei-calculator-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-v3-192.png', './icon-v3-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
